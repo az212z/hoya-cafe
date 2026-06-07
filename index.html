@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOYA · هويا كافيه — تبوك</title>
+<meta name="description" content="هويا كافيه HOYA في سيتي ووك تبوك — قهوة مختصة أحادية المصدر، وافل، وحلويات بأجواء مشرقة. Brewing happiness daily.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+:root{
+  --mint:#9ec5b4; --mint-l:#bcd9cd; --sage:#6e9b87; --pine:#33564a; --pine-d:#264035;
+  --cream:#f4efe2; --paper:#faf6ec; --sand:#e8ddc7;
+  --sun:#e08a3c; --sun-l:#eaa45f; --wood:#a07d52;
+  --ink:#2b332e; --ink-soft:#5f6b62;
+  --r:16px; --shadow:0 22px 56px -28px rgba(40,60,50,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden;line-height:1.85}
+h1,h2,h3,.disp{font-family:'Tajawal',sans-serif;font-weight:800}
+.en{font-family:'Poppins',sans-serif;direction:ltr;unicode-bidi:isolate}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{position:relative}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  padding:15px 22px;background:rgba(38,64,53,0);transition:.35s}
+nav.scrolled{background:rgba(250,246,236,.95);backdrop-filter:blur(12px);box-shadow:0 8px 30px -20px rgba(40,60,50,.3)}
+nav .brand{font-family:'Poppins';font-weight:800;font-size:1.7rem;letter-spacing:4px;color:#fff;line-height:1;transition:.3s}
+nav.scrolled .brand{color:var(--pine)}
+nav ul{display:flex;gap:30px;list-style:none}
+nav ul a{font-size:.96rem;color:#eef3ee;font-weight:500;position:relative;transition:.25s;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+nav.scrolled ul a{color:var(--ink-soft);text-shadow:none}
+nav ul a:hover{color:var(--mint-l)}
+nav.scrolled ul a:hover{color:var(--sage)}
+nav ul a::after{content:"";position:absolute;bottom:-6px;right:0;width:0;height:2px;background:var(--sun);transition:.3s}
+nav ul a:hover::after{width:100%}
+.burger{display:none;font-size:1.7rem;color:#fff;background:none;border:none;cursor:pointer}
+nav.scrolled .burger{color:var(--pine)}
+
+.mnav{position:fixed;inset:0;z-index:80;background:linear-gradient(165deg,var(--pine-d),var(--pine));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  opacity:0;visibility:hidden;transform:scale(1.04);transition:.4s}
+.mnav.open{opacity:1;visibility:visible;transform:scale(1)}
+.mnav a{color:var(--cream);font-weight:700;font-size:1.6rem}
+.mnav a:active{color:var(--sun-l)}
+.mnav .mclose{position:absolute;top:22px;left:22px;font-size:2rem;color:var(--cream);background:none;border:none}
+.mnav .deco{font-family:'Poppins';color:var(--mint-l);letter-spacing:5px;font-size:1.1rem}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(img/hero.jpg) center/cover;transform:scale(1.06)}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,42,34,.9) 0%,rgba(35,52,42,.5) 45%,rgba(32,48,38,.4) 100%)}
+.hero .wrap{position:relative;z-index:2;color:var(--cream);padding-bottom:64px;padding-top:120px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:'Poppins';font-weight:500;letter-spacing:2px;
+  font-size:.78rem;color:var(--mint-l);text-transform:uppercase;border:1px solid rgba(188,217,205,.5);padding:7px 16px;border-radius:40px;margin-bottom:22px}
+.hero h1{font-family:'Poppins';font-weight:800;font-size:clamp(4.5rem,18vw,11rem);line-height:.9;letter-spacing:6px;color:#fff;text-shadow:0 10px 50px rgba(0,0,0,.5)}
+.hero .tagline{font-family:'Poppins';font-style:italic;font-size:clamp(1rem,2.8vw,1.4rem);color:var(--mint-l);margin-top:8px}
+.hero .lead{max-width:540px;margin:18px 0 0;font-size:1.1rem;color:#eae4d4;font-weight:300}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:46px;font-family:'Tajawal';font-weight:700;font-size:1rem;cursor:pointer;transition:.28s;border:1.5px solid transparent}
+.btn-sun{background:var(--sun);color:#fff}
+.btn-sun:hover{background:var(--sun-l);transform:translateY(-3px)}
+.btn-ghost{border-color:rgba(244,239,226,.45);color:var(--cream)}
+.btn-ghost:hover{background:rgba(244,239,226,.12);transform:translateY(-3px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:24px;margin-top:36px;padding-top:24px;border-top:1px solid rgba(244,239,226,.2)}
+.hero-meta .it{display:flex;align-items:center;gap:9px;font-size:.95rem;color:#e6dfcd;font-weight:500}
+.hero-meta .it i{color:var(--mint-l);font-size:1.3rem}
+
+/* marquee */
+.marquee{background:var(--pine);color:var(--cream);padding:13px 0;overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-block;animation:scroll 26s linear infinite;font-family:'Poppins';font-weight:600;font-size:1rem}
+.marquee .track span{margin:0 22px}
+.marquee .track i{font-size:.6rem;vertical-align:middle;color:var(--sun-l);margin:0 6px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+.sec{padding:96px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 56px}
+.sec-head .kick{font-family:'Poppins';font-weight:600;letter-spacing:3px;color:var(--sun);font-size:.82rem;text-transform:uppercase}
+.sec-head h2{font-size:clamp(2.1rem,5vw,3.2rem);color:var(--pine);margin:8px 0 14px;line-height:1.14}
+.sec-head p{color:var(--ink-soft);font-size:1.05rem}
+.divider{width:54px;height:3px;background:var(--sun);margin:14px auto;border-radius:3px}
+
+/* story */
+.story{background:var(--cream)}
+.story-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+.story-txt .kick{font-family:'Poppins';font-weight:600;letter-spacing:3px;color:var(--sun);font-size:.82rem;text-transform:uppercase}
+.story-txt h2{font-size:clamp(2rem,4.6vw,3rem);color:var(--pine);line-height:1.16;margin:8px 0 6px}
+.story-txt p{color:var(--ink-soft);margin-top:16px;font-size:1.06rem}
+.story-txt .sig{margin-top:24px;font-family:'Poppins';font-style:italic;font-weight:500;color:var(--sage);display:flex;align-items:center;gap:10px}
+.story-imgs{position:relative;height:500px}
+.story-imgs img{position:absolute;border-radius:var(--r);box-shadow:var(--shadow);object-fit:cover}
+.story-imgs .a{width:62%;height:80%;top:0;right:0;z-index:2}
+.story-imgs .b{width:50%;height:52%;bottom:0;left:0;z-index:3;border:6px solid var(--cream)}
+
+/* features */
+.feat-sec{background:var(--paper)}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feat{background:#fff;border:1px solid rgba(51,86,74,.12);border-radius:var(--r);padding:30px 22px;text-align:center;transition:.32s}
+.feat:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(158,197,180,.6)}
+.feat i{font-size:2.1rem;color:var(--sage);background:var(--mint-l);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px}
+.feat h3{font-size:1.18rem;color:var(--pine);margin-bottom:6px}
+.feat p{color:var(--ink-soft);font-size:.94rem}
+
+/* origins */
+.origins{background:var(--pine);color:var(--cream)}
+.origins .sec-head h2{color:var(--cream)}
+.origins .sec-head .kick{color:var(--sun-l)}
+.origins .sec-head p{color:#cdd9d1}
+.org-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.org{background:rgba(255,255,255,.05);border:1px solid rgba(244,239,226,.12);border-radius:var(--r);padding:26px 24px;transition:.32s;position:relative;overflow:hidden}
+.org::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:var(--sun);transform:scaleX(0);transition:.35s}
+.org:hover{transform:translateY(-6px);box-shadow:0 26px 50px -22px rgba(0,0,0,.4)}
+.org:hover::before{transform:scaleX(1)}
+.org .sun{width:34px;height:34px;border-radius:50%;background:var(--sun);margin-bottom:14px;box-shadow:0 0 0 6px rgba(224,138,60,.18)}
+.org h3{font-family:'Poppins';font-weight:700;font-size:1.2rem;color:#fff;letter-spacing:.5px}
+.org .or{color:var(--mint-l);font-size:.92rem;margin-bottom:12px}
+.org .notes{display:flex;flex-wrap:wrap;gap:8px}
+.org .notes span{background:rgba(158,197,180,.16);color:#dcebe2;color:#daeae0;font-size:.82rem;padding:5px 13px;border-radius:30px;border:1px solid rgba(158,197,180,.25)}
+
+/* signature */
+.sig-sec{background:var(--paper)}
+.sig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.sig-card{background:var(--cream);border-radius:var(--r);overflow:hidden;transition:.35s;box-shadow:0 14px 40px -28px rgba(40,60,50,.4)}
+.sig-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.sig-card .ph{height:250px;overflow:hidden}
+.sig-card .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.sig-card:hover .ph img{transform:scale(1.07)}
+.sig-card .bd{padding:22px 24px}
+.sig-card .bd h3{font-size:1.32rem;color:var(--pine);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sig-card .bd .tag{font-family:'Poppins';color:var(--sun);font-size:.7rem;letter-spacing:1px;white-space:nowrap;border:1px solid rgba(224,138,60,.4);padding:3px 10px;border-radius:30px}
+.sig-card .bd .en{display:block;font-size:.8rem;letter-spacing:2px;color:var(--sage);margin-top:2px}
+.sig-card .bd p{color:var(--ink-soft);font-size:.95rem;margin-top:10px}
+.menu-cta{text-align:center;margin-top:42px}
+.menu-cta p{color:var(--ink-soft);margin-bottom:16px}
+
+/* gallery */
+.gal-sec{background:var(--cream)}
+.gal{columns:3;column-gap:16px}
+.gal img{width:100%;border-radius:14px;margin-bottom:16px;cursor:pointer;transition:.35s;box-shadow:0 12px 30px -20px rgba(40,60,50,.5)}
+.gal img:hover{transform:scale(1.02);filter:brightness(1.05)}
+.lb{position:fixed;inset:0;z-index:120;background:rgba(24,36,30,.96);display:none;align-items:center;justify-content:center;padding:30px}
+.lb.open{display:flex}
+.lb img{max-width:92%;max-height:88vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb .x{position:absolute;top:24px;left:28px;color:var(--cream);font-size:2.2rem;background:none;border:none;cursor:pointer}
+
+/* reviews */
+.rev-sec{background:var(--paper)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rev{background:#fff;border-radius:var(--r);padding:32px 28px;border:1px solid rgba(51,86,74,.12);position:relative}
+.rev .q{font-family:'Poppins';font-weight:800;font-size:3.2rem;color:var(--sun);line-height:.5;height:28px}
+.rev .stars{color:var(--sun);font-size:1rem;margin:8px 0 14px;letter-spacing:2px}
+.rev p{color:var(--ink-soft);font-size:1.02rem}
+.rev .who{margin-top:18px;font-family:'Tajawal';font-weight:700;color:var(--pine);display:flex;align-items:center;gap:9px}
+.rev .who i{color:var(--sage)}
+
+/* visit */
+.visit{background:var(--pine-d);color:var(--cream)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.visit .kick{font-family:'Poppins';font-weight:600;letter-spacing:3px;color:var(--sun-l);font-size:.82rem;text-transform:uppercase}
+.visit h2{font-size:clamp(2rem,4.6vw,3rem);color:var(--cream);line-height:1.15;margin-top:6px}
+.vrow{display:flex;gap:16px;align-items:flex-start;margin-top:22px}
+.vrow i{font-size:1.5rem;color:var(--mint-l);margin-top:3px}
+.vrow b{font-family:'Tajawal';font-weight:700;font-size:1.1rem;color:var(--cream);display:block}
+.vrow span{color:#cdd9d1;font-size:.98rem}
+.visit-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.map-card{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);border:6px solid rgba(244,239,226,.08);height:430px}
+.map-card iframe{width:100%;height:100%;border:0}
+
+footer{background:var(--pine-d);color:#a7b5ab;padding:58px 0 30px;text-align:center}
+footer .fbrand{font-family:'Poppins';font-weight:800;font-size:2.4rem;letter-spacing:6px;color:var(--cream)}
+footer .fmoto{font-family:'Poppins';font-style:italic;font-size:.9rem;color:var(--mint-l);margin-top:8px}
+footer .fsoc{display:flex;gap:14px;justify-content:center;margin:24px 0}
+footer .fsoc a{width:46px;height:46px;border-radius:50%;border:1px solid rgba(244,239,226,.2);display:grid;place-items:center;font-size:1.3rem;color:var(--cream);transition:.3s}
+footer .fsoc a:hover{background:var(--sun);border-color:var(--sun);transform:translateY(-3px)}
+footer .fcopy{font-size:.84rem;color:#7c897f;margin-top:18px;border-top:1px solid rgba(244,239,226,.1);padding-top:22px}
+
+.rv{opacity:0;transform:translateY(32px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){.feats{grid-template-columns:1fr 1fr}}
+@media(max-width:920px){
+  .story-grid,.visit-grid{grid-template-columns:1fr;gap:40px}
+  .org-grid,.sig-grid,.rev-grid{grid-template-columns:1fr 1fr}
+  .gal{columns:2}
+}
+@media(max-width:680px){
+  nav ul{display:none}.burger{display:block}
+  .sec{padding:68px 0}
+  .feats,.org-grid,.sig-grid,.rev-grid{grid-template-columns:1fr}
+  .gal{columns:1}
+  .hero .wrap{padding-top:128px;padding-bottom:46px}
+  .story-imgs{height:430px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="brand">HOYA</div>
+  <ul>
+    <li><a href="#story">القصة</a></li>
+    <li><a href="#origins">البُن</a></li>
+    <li><a href="#signature">المختارات</a></li>
+    <li><a href="#gallery">المعرض</a></li>
+    <li><a href="#visit">الزيارة</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="القائمة"><i class="ph ph-list"></i></button>
+</nav>
+
+<div class="mnav" id="mnav">
+  <button class="mclose" id="mclose" aria-label="إغلاق"><i class="ph ph-x"></i></button>
+  <span class="deco">HOYA · هويا كافيه</span>
+  <a href="#story">القصة</a>
+  <a href="#origins">البُن</a>
+  <a href="#signature">المختارات</a>
+  <a href="#gallery">المعرض</a>
+  <a href="#visit">الزيارة</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <span class="eyebrow"><i class="ph-fill ph-coffee-bean"></i> قهوة مختصة · سيتي ووك، تبوك</span>
+    <h1>HOYA</h1>
+    <p class="tagline">Brewing happiness daily.</p>
+    <p class="lead">هويا كافيه — وجهةٌ مشرقة تجمع القهوة المختصة أحادية المصدر بالوافل والحلويات، في مساحةٍ واسعة بإطلالةٍ وجلساتٍ خارجية داخل سيتي ووك تبوك.</p>
+    <div class="hero-cta">
+      <a class="btn btn-sun" href="#signature"><i class="ph ph-coffee"></i> اكتشف المختارات</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/place/HOYA+CAFE+%7C+%D9%87%D9%88%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AA%D9%8A+%D9%88%D9%88%D9%83/@28.3605239,36.5713302,17z" target="_blank" rel="noopener"><i class="ph ph-map-pin"></i> الاتجاهات</a>
+    </div>
+    <div class="hero-meta">
+      <div class="it"><i class="ph-fill ph-star"></i> 4.1 · 533 تقييم</div>
+      <div class="it"><i class="ph ph-storefront"></i> داخل سيتي ووك</div>
+      <div class="it"><i class="ph ph-drop-half"></i> بُن أحادي المصدر</div>
+      <div class="it"><i class="ph ph-cookie"></i> وافل وحلويات</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="track">
+    <span>بيكان وافل</span><i class="ph-fill ph-circle"></i>
+    <span>قهوة اليوم</span><i class="ph-fill ph-circle"></i>
+    <span>بُن أحادي المصدر</span><i class="ph-fill ph-circle"></i>
+    <span>تيراميسو</span><i class="ph-fill ph-circle"></i>
+    <span>تارت الفراولة</span><i class="ph-fill ph-circle"></i>
+    <span>BREWING HAPPINESS DAILY</span><i class="ph-fill ph-circle"></i>
+    <span>بيكان وافل</span><i class="ph-fill ph-circle"></i>
+    <span>قهوة اليوم</span><i class="ph-fill ph-circle"></i>
+    <span>بُن أحادي المصدر</span><i class="ph-fill ph-circle"></i>
+    <span>تيراميسو</span><i class="ph-fill ph-circle"></i>
+    <span>تارت الفراولة</span><i class="ph-fill ph-circle"></i>
+    <span>BREWING HAPPINESS DAILY</span><i class="ph-fill ph-circle"></i>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="sec story" id="story">
+  <div class="wrap story-grid">
+    <div class="story-txt rv">
+      <span class="kick">OUR STORY</span>
+      <h2>سعادةٌ تُحضَّر<br>كل يوم</h2>
+      <p>هويا ليست مجرّد كوفي، بل تجربةٌ مشرقة: سقفٌ من الإضاءة المنسوجة، رخامٌ ناعم، وأخضرُ هادئ — مساحةٌ واسعة تتّسع للعائلات والأصدقاء، بجلساتٍ داخلية وخارجية بإطلالة.</p>
+      <p>نهتمّ بالحبة من أصلها؛ بُنٌّ أحادي المصدر من إثيوبيا وكولومبيا واليمن وغيرها، إلى جانب الوافل والحلويات الطازجة — وهذا ما جعل زوّارنا يقولون: «أحلى كوفي في تبوك».</p>
+      <div class="sig"><i class="ph-fill ph-leaf"></i> Brewing happiness daily</div>
+    </div>
+    <div class="story-imgs rv">
+      <img class="a" src="img/rattan.jpg" alt="تصميم هويا الداخلي">
+      <img class="b" src="img/bar.jpg" alt="بار القهوة في هويا">
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec feat-sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">WHY HOYA</span>
+      <h2>لماذا هويا</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="feats">
+      <div class="feat rv"><i class="ph ph-drop-half"></i><h3>قهوة مختصة</h3><p>بُن أحادي المصدر بنكهاتٍ متعددة، وقهوة يومٍ يحبّها زوّارنا.</p></div>
+      <div class="feat rv"><i class="ph ph-cookie"></i><h3>وافل وحلويات</h3><p>بيكان وافل، تيراميسو، تارت الفراولة، وتريليتشا — تُحضَّر طازجة.</p></div>
+      <div class="feat rv"><i class="ph ph-sun-horizon"></i><h3>أجواء مشرقة</h3><p>سقفٌ منسوج، رخامٌ، ونباتات — مساحةٌ واسعة بإطلالة وجلساتٍ خارجية.</p></div>
+      <div class="feat rv"><i class="ph ph-hand-heart"></i><h3>ضيافة الجمعة</h3><p>لمساتُ كرمٍ تُضاف لتجربتك — كما يصفها زوّارنا بمحبّة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGINS -->
+<section class="sec origins" id="origins">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">SINGLE ORIGIN</span>
+      <h2>بُنّنا أحادي المصدر</h2>
+      <p>تشكيلةٌ من المحاصيل الفاخرة بنكهاتٍ مميّزة — كما هي معروضة في هويا.</p>
+    </div>
+    <div class="org-grid">
+      <div class="org rv"><div class="sun"></div><h3>HAMBELA</h3><div class="or en">Ethiopia · Natural</div><div class="notes"><span>توت أزرق</span><span>فانيلا</span><span>تفاح أخضر</span></div></div>
+      <div class="org rv"><div class="sun"></div><h3>PAEBERRY</h3><div class="or en">Ethiopia · Natural</div><div class="notes"><span>برتقال</span><span>توت</span><span>كرز أسود</span></div></div>
+      <div class="org rv"><div class="sun"></div><h3>EL LINDO</h3><div class="or en">Colombia</div><div class="notes"><span>كاكاو بالحليب</span><span>بندق</span><span>شوكولاتة</span></div></div>
+      <div class="org rv"><div class="sun"></div><h3>EL CARMEN</h3><div class="or en">El Salvador · Natural</div><div class="notes"><span>شوكولاتة بالحليب</span><span>عنب أحمر</span><span>بندق</span></div></div>
+      <div class="org rv"><div class="sun"></div><h3>BUJUKU</h3><div class="or en">Uganda · Natural</div><div class="notes"><span>كراميل</span><span>شوكولاتة</span><span>بندق</span></div></div>
+      <div class="org rv"><div class="sun"></div><h3>PASSION FRUIT</h3><div class="or en">Colombia · Anaerobic</div><div class="notes"><span>باشن فروت</span><span>عنب</span><span>توت</span></div></div>
+    </div>
+    <p class="sec-head" style="margin:34px auto 0;color:#cdd9d1;font-size:.98rem">وتشكيلةٌ أخرى تشمل GUJI · IDIDO · YEMEN</p>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="sec sig-sec" id="signature">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">SIGNATURE</span>
+      <h2>مختارات هويا</h2>
+      <p>أكثر ما يطلبه زوّارنا — بين فنجانٍ مختص وحلى صُنع بعناية.</p>
+    </div>
+    <div class="sig-grid">
+      <div class="sig-card rv">
+        <div class="ph"><img src="img/coffeeday.jpg" alt="قهوة اليوم"></div>
+        <div class="bd"><h3>قهوة اليوم <span class="tag">الأكثر طلبًا</span></h3><span class="en">COFFEE OF THE DAY</span><p>اختيارُ اليوم من بُنّنا الأحادي المصدر — صافٍ ومتوازن في كوب هويا.</p></div>
+      </div>
+      <div class="sig-card rv">
+        <div class="ph"><img src="img/tiramisu.jpg" alt="تيراميسو"></div>
+        <div class="bd"><h3>تيراميسو <span class="tag">حلى</span></h3><span class="en">TIRAMISU</span><p>طبقاتٌ ناعمة بنكهة القهوة موشّحة بالكاكاو — كلاسيكيٌّ لا يُقاوم.</p></div>
+      </div>
+      <div class="sig-card rv">
+        <div class="ph"><img src="img/strawberrytart.jpg" alt="تارت الفراولة"></div>
+        <div class="bd"><h3>تارت الفراولة <span class="tag">مفضّل</span></h3><span class="en">STRAWBERRY TART</span><p>قاعدةٌ مقرمشة وفراولةٌ طازجة — منعشٌ بجانب قهوتك.</p></div>
+      </div>
+    </div>
+    <div class="menu-cta rv">
+      <p>إلى جانب الوافل (بيكان وافل)، التريليتشا، ومشروبات الصيف — وتتجدّد القائمة باستمرار.</p>
+      <a class="btn btn-sun" href="https://www.google.com/maps/place/HOYA+CAFE+%7C+%D9%87%D9%88%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AA%D9%8A+%D9%88%D9%88%D9%83/@28.3605239,36.5713302,17z" target="_blank" rel="noopener"><i class="ph ph-map-pin"></i> زورونا في سيتي ووك</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="sec gal-sec" id="gallery">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">GALLERY</span>
+      <h2>لمحات من هويا</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gal rv">
+      <img src="img/rattan.jpg" alt="صالة هويا">
+      <img src="img/storefront.jpg" alt="واجهة هويا">
+      <img src="img/dining.jpg" alt="قاعة الطعام">
+      <img src="img/coffeeday.jpg" alt="قهوة اليوم">
+      <img src="img/bar.jpg" alt="بار القهوة">
+      <img src="img/gardencups.jpg" alt="جلسة حديقة">
+      <img src="img/tiramisu.jpg" alt="تيراميسو">
+      <img src="img/entrance.jpg" alt="مدخل هويا">
+      <img src="img/strawberrytart.jpg" alt="تارت الفراولة">
+      <img src="img/summerdrink.jpg" alt="مشروب صيفي">
+      <img src="img/beans.jpg" alt="حبوب القهوة">
+      <img src="img/hospitality.jpg" alt="ضيافة هويا">
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec rev-sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">GUESTS SAY</span>
+      <h2>كلمات زوّارنا</h2>
+      <p>مقتطفات حقيقية من تقييمات هويا على خرائط جوجل.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev rv">
+        <div class="q">”</div>
+        <div class="stars">★★★★★</div>
+        <p>جرّبت الفرعين — أحلى كوفي فيك يا تبوك! لذيذ الحلى والقهوة ماشاءالله تبارك الله 👌🏻✨</p>
+        <div class="who"><i class="ph-fill ph-user-circle"></i> Hajar · Local Guide</div>
+      </div>
+      <div class="rev rv">
+        <div class="q">”</div>
+        <div class="stars">★★★★★</div>
+        <p>المكان يجنّن، والحلا والقهوة وضيافة الجمعة — يعطيكم العافية عليها 🤍</p>
+        <div class="who"><i class="ph-fill ph-user-circle"></i> زائر</div>
+      </div>
+      <div class="rev rv">
+        <div class="q">”</div>
+        <div class="stars">★★★★★</div>
+        <p>أخلاق وما قصّر — موظفٌ متعاون وخدمةٌ راقية.</p>
+        <div class="who"><i class="ph-fill ph-user-circle"></i> زائر</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="sec visit" id="visit">
+  <div class="wrap visit-grid">
+    <div class="rv">
+      <span class="kick">VISIT US</span>
+      <h2>تفضّل بزيارتنا</h2>
+      <div class="vrow"><i class="ph ph-map-pin"></i><div><b>الموقع</b><span>داخل سيتي ووك، تبوك 47916 · ولنا فرعٌ آخر في تبوك</span></div></div>
+      <div class="vrow"><i class="ph ph-storefront"></i><div><b>الخدمات</b><span>تناوُل داخلي · سفري · توصيل دون تلامس · طلب أونلاين</span></div></div>
+      <div class="vrow"><i class="ph ph-armchair"></i><div><b>الجلسات</b><span>جلسات داخلية واسعة وخارجية بإطلالة</span></div></div>
+      <div class="vrow"><i class="ph ph-navigation-arrow"></i><div><b>الرمز البريدي للموقع</b><span dir="ltr">9H6C+4C Tabuk</span></div></div>
+      <div class="visit-cta">
+        <a class="btn btn-sun" href="https://www.google.com/maps/place/HOYA+CAFE+%7C+%D9%87%D9%88%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AA%D9%8A+%D9%88%D9%88%D9%83/@28.3605239,36.5713302,17z" target="_blank" rel="noopener"><i class="ph ph-map-pin-line"></i> افتح الخريطة</a>
+      </div>
+    </div>
+    <div class="map-card rv">
+      <iframe src="https://www.google.com/maps?q=28.3605239,36.5713302&z=16&output=embed" loading="lazy" title="موقع هويا كافيه"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">HOYA</div>
+    <div class="fmoto">Brewing happiness daily · Tabuk</div>
+    <div class="fsoc">
+      <a href="https://www.google.com/maps/place/HOYA+CAFE+%7C+%D9%87%D9%88%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AA%D9%8A+%D9%88%D9%88%D9%83/@28.3605239,36.5713302,17z" target="_blank" rel="noopener" aria-label="الخريطة"><i class="ph ph-map-pin"></i></a>
+    </div>
+    <div class="fcopy">© 2026 HOYA · هويا كافيه — تبوك</div>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><button class="x" id="lbx"><i class="ph ph-x"></i></button><img id="lbimg" src="" alt=""></div>
+
+<script>
+const mnav=document.getElementById('mnav');
+document.getElementById('burger').onclick=()=>{mnav.classList.add('open');document.body.style.overflow='hidden'};
+const closeM=()=>{mnav.classList.remove('open');document.body.style.overflow=''};
+document.getElementById('mclose').onclick=closeM;
+document.querySelectorAll('#mnav a:not([href^="#"])').forEach(a=>a.addEventListener('click',closeM));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href')); if(!t)return; e.preventDefault();
+  const wasOpen=mnav.classList.contains('open'); closeM();
+  const go=()=>scrollTo({top:t.getBoundingClientRect().top+scrollY-64,behavior:'smooth'});
+  wasOpen?setTimeout(go,80):go();
+}));
+
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+document.querySelectorAll('.gal img').forEach(im=>im.addEventListener('click',()=>{lbimg.src=im.src;lb.classList.add('open')}));
+const closeLb=()=>lb.classList.remove('open');
+document.getElementById('lbx').onclick=closeLb;
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+
+/* Robust reveal — threshold:0 so tall elements always trigger on mobile, plus safety net */
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver((ent)=>ent.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:0,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>io.observe(el));
+  const safety=()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight+200)e.classList.add('in')});
+  addEventListener('scroll',safety,{passive:true});
+  addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>e.classList.add('in')),1800));
+}else{els.forEach(el=>el.classList.add('in'));}
+
+addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',scrollY>40)});
+</script>
+</body>
+</html>
